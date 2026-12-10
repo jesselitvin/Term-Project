@@ -1,0 +1,7 @@
+method,Q_wind1,Q_wind2,Q_PV1,Q_PV2,Tap1,Tap2,n1,n2,model_metric,py_metric,py_Vmin,py_bus_min,py_Vmax,py_bus_max,py_feasible,note
+"Do nothing (Q=0, Tap=1)",0,0,0,0,1,1,0,0,,0.02993592462,0.9383265434,33,1,1,False,
+"B0 LinDistFlow QP, continuous taps",400,-400,0,0,0.9594665155,1.015959772,-6.4854,2.5536,0.009032438827,0.01058174709,0.9771239445,33,1.008025213,6,True,not allowed: taps not on a step
+"B1 LinDistFlow QP, taps rounded",400,-400,0,0,0.9625,1.01875,-6,3,0.0098165492,0.01267912045,0.97382595,33,1.004831261,6,True,
+"B2 QP, rounded taps, Q re-solved",400,-279.1092986,0,0,0.9625,1.01875,-6,3,0.009408699553,0.01124103023,0.9752527356,33,1.00621295,6,True,
+B3 LinDistFlow MIQP (enumerated),400,-400,0,0,0.9625,1.0125,-6,2,0.009283871809,0.01140307577,0.973837486,33,1.004842432,6,True,
+A  Exact enumeration (optimal),400,-386.9951148,0,0,0.95625,1.0125,-7,2,0.009327428683,0.009327428683,0.9808002352,33,1.011586345,6,True,

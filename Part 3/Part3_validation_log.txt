@@ -1,0 +1,8 @@
+Python exact DistFlow vs SolveDistFlow.m on 72 hourly operating points: max |dV| = 5.01e-12 pu
+
+Optimal          metric 0.0071119  Vmin 0.9798 (hour 22, bus 33)  Vmax 1.0273 (hour 1, bus 10)
+                 all constraints met: voltage, Q limits, PV Q = 0 at night, discrete taps, <=2 steps/h, Tap1 = Tap24
+Do nothing       metric 0.0237777  Vmin 0.9360 (hour 21, bus 33)  Vmax 1.0748 (hour 1, bus 18)
+                 FAILS: voltage
+Example pf 0.9   metric 0.0379392  Vmin 0.9418 (hour 21, bus 33)  Vmax 1.1133 (hour 11, bus 18)
+                 FAILS: voltage, Q_wind, Q_PV

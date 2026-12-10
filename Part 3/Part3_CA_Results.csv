@@ -1,0 +1,4 @@
+scenario,metric,Vmin,Vmin_hour,Vmin_bus,Vmax,Vmax_hour,Vmax_bus,voltage,Q_wind,Q_PV,PV_night0,tap_steps,tap_speed,tap_cycle,all_constraints_met
+Optimal,0.00711193548284086,0.979845621236769,22,33,1.02727424676058,1,10,1,1,1,1,1,1,1,1
+Do nothing,0.0237777216949809,0.935984810191511,21,33,1.07483696982211,1,18,0,1,1,1,1,1,1,0
+Example pf 0.9,0.0379391598572731,0.94175168384133,21,33,1.11333426722308,11,18,0,0,0,1,1,1,1,0

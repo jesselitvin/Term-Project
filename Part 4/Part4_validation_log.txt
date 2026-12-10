@@ -1,0 +1,7 @@
+Python tree DistFlow vs SolveDistFlow.m (re-labelled networks) on 48 hourly operating points: max |dV| = 5.00e-12 pu
+(5 of them with regulator #2 entered in reverse)
+
+Optimal                metric 0.0094243  Vmin 0.9592 (hour 21, bus 33)  Vmax 1.0274 (hour 1, bus 18)  switch changes 24 (max 2/h)
+                       all constraints met: voltage, Q limits, PV Q = 0 at night, taps 1.0125, radial, 3 open, <=2 changes/h incl. 24->1
+Do nothing             metric 0.0203430  Vmin 0.9236 (hour 21, bus 33)  Vmax 1.0508 (hour 1, bus 18)  switch changes 0 (max 0/h)
+                       FAILS: voltage

@@ -1,0 +1,4 @@
+branch_no,from_bus,to_bus,r_ohm,x_ohm
+33,21,8,2,2
+34,12,22,2,2
+35,25,29,0.5,0.5

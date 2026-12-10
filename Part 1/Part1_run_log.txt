@@ -1,0 +1,35 @@
+BASE CASE  ok=1  Vmin 0.9889 pu (bus 11)  Vmax 1.0162 pu (bus 18)  max loading 82.6% (line 32-33)
+
+CHECK node 4: Pmax 5505 kW, first violation at 5506 kW: Line 3-4 over-current
+CHECK node 15: Pmax 899 kW, first violation at 900 kW
+
+NODE 21: Pmax = 2938 kW after 15 power flows; first violation at 2939 kW: Line 19-20 over-current
+   at Pmax  : Vmin 0.96501 pu (bus 21), max loading 99.971% (line 19-20)
+   at Pmax+1: Vmin 0.96499 pu (bus 21), max loading 100.023% (line 19-20)
+   1-kW sweep 0-3400 kW: all points <= Pmax pass, all points above fail
+   line 19-20 first above 100% at 2939 kW
+   line 20-21 first above 100% at 3232 kW
+   (i) L2 only      L2  408  DCFC   0  2937.6 kW  Vmin 0.9650 (bus 21)  load 99.95% (line 19-20)  ok=1; one more: ok=0
+   (ii) DCFC only   L2    0  DCFC  19  2850.0 kW  Vmin 0.9665 (bus 21)  load 95.39% (line 19-20)  ok=1; one more: ok=0
+   (iii) DCFC + L2  L2   12  DCFC  19  2936.4 kW  Vmin 0.9650 (bus 21)  load 99.89% (line 19-20)  ok=1; one more: ok=0
+
+NODE 24: Pmax = 2503 kW after 15 power flows; first violation at 2504 kW: Line 23-24 over-current
+   at Pmax  : Vmin 0.96816 pu (bus 24), max loading 99.957% (line 23-24)
+   at Pmax+1: Vmin 0.96815 pu (bus 24), max loading 100.004% (line 23-24)
+   1-kW sweep 0-2900 kW: all points <= Pmax pass, all points above fail
+   line 3-23 first above 100% at 2856 kW
+   line 23-24 first above 100% at 2504 kW
+   (i) L2 only      L2  347  DCFC   0  2498.4 kW  Vmin 0.9682 (bus 24)  load 99.74% (line 23-24)  ok=1; one more: ok=0
+   (ii) DCFC only   L2    0  DCFC  16  2400.0 kW  Vmin 0.9696 (bus 24)  load 95.17% (line 23-24)  ok=1; one more: ok=0
+   (iii) DCFC + L2  L2   14  DCFC  16  2500.8 kW  Vmin 0.9682 (bus 24)  load 99.85% (line 23-24)  ok=1; one more: ok=0
+
+NODE 9: Pmax = 1358 kW after 15 power flows; first violation at 1359 kW: Bus 11 voltage
+   at Pmax  : Vmin 0.95003 pu (bus 11), max loading 84.274% (line 32-33)
+   at Pmax+1: Vmin 0.95000 pu (bus 11), max loading 84.275% (line 32-33)
+   1-kW sweep 0-1600 kW: all points <= Pmax pass, all points above fail
+   bus 11 first out of range at 1359 kW
+   bus 12 first out of range at 1426 kW
+   (i) L2 only      L2  188  DCFC   0  1353.6 kW  Vmin 0.9502 (bus 11)  load 84.27% (line 32-33)  ok=1; one more: ok=0
+   (ii) DCFC only   L2    0  DCFC   9  1350.0 kW  Vmin 0.9503 (bus 11)  load 84.26% (line 32-33)  ok=1; one more: ok=0
+   (iii) DCFC + L2  L2    1  DCFC   9  1357.2 kW  Vmin 0.9501 (bus 11)  load 84.27% (line 32-33)  ok=1; one more: ok=0
+

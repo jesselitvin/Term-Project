@@ -1,0 +1,8 @@
+Python exact DistFlow vs SolveDistFlow.m on 36 operating points: max |dV| = 7.38e-12 pu
+
+Do nothing (Q=0, Tap=1)              Q=(    0.00,    0.00) Tap=(1.00000,1.00000) n=(+0.00,+0.00)  metric 0.029936  V 0.9383 (bus 33) .. 1.0000 (bus 1)  VIOLATES LIMITS
+B0 LinDistFlow QP, continuous taps   Q=(  400.00, -400.00) Tap=(0.95947,1.01596) n=(-6.49,+2.55)  metric 0.010582  V 0.9771 (bus 33) .. 1.0080 (bus 6)  within 0.95-1.05
+B1 LinDistFlow QP, taps rounded      Q=(  400.00, -400.00) Tap=(0.96250,1.01875) n=(-6.00,+3.00)  metric 0.012679  V 0.9738 (bus 33) .. 1.0048 (bus 6)  within 0.95-1.05
+B2 QP, rounded taps, Q re-solved     Q=(  400.00, -279.11) Tap=(0.96250,1.01875) n=(-6.00,+3.00)  metric 0.011241  V 0.9753 (bus 33) .. 1.0062 (bus 6)  within 0.95-1.05
+B3 LinDistFlow MIQP (enumerated)     Q=(  400.00, -400.00) Tap=(0.96250,1.01250) n=(-6.00,+2.00)  metric 0.011403  V 0.9738 (bus 33) .. 1.0048 (bus 6)  within 0.95-1.05
+A  Exact enumeration (optimal)       Q=(  400.00, -387.00) Tap=(0.95625,1.01250) n=(-7.00,+2.00)  metric 0.009327  V 0.9808 (bus 33) .. 1.0116 (bus 6)  within 0.95-1.05

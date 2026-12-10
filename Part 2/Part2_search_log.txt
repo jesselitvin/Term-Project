@@ -1,0 +1,70 @@
+Part 2, hour 20: load factor 0.99577389; wind P = 1141.266 kW each; PV P = 0
+
+Reference
+  Do nothing (Q=0, Tap=1)            Q=(    0.00,    0.00) kvar  Tap=(1.00000,1.00000)  exact metric 0.029936  V 0.9383 (bus 33) to 1.0000 (bus 1)  VIOLATES LIMITS
+
+Method A: exact enumeration of 1,089 tap pairs
+  tap1 n=-16 done (0 s)
+  tap1 n=-15 done (0 s)
+  tap1 n=-14 done (1 s)
+  tap1 n=-13 done (1 s)
+  tap1 n=-12 done (2 s)
+  tap1 n=-11 done (2 s)
+  tap1 n=-10 done (2 s)
+  tap1 n=-9 done (3 s)
+  tap1 n=-8 done (3 s)
+  tap1 n=-7 done (4 s)
+  tap1 n=-6 done (4 s)
+  tap1 n=-5 done (4 s)
+  tap1 n=-4 done (5 s)
+  tap1 n=-3 done (5 s)
+  tap1 n=-2 done (6 s)
+  tap1 n=-1 done (6 s)
+  tap1 n=+0 done (7 s)
+  tap1 n=+1 done (7 s)
+  tap1 n=+2 done (8 s)
+  tap1 n=+3 done (8 s)
+  tap1 n=+4 done (8 s)
+  tap1 n=+5 done (9 s)
+  tap1 n=+6 done (9 s)
+  tap1 n=+7 done (9 s)
+  tap1 n=+8 done (10 s)
+  tap1 n=+9 done (10 s)
+  tap1 n=+10 done (10 s)
+  tap1 n=+11 done (11 s)
+  tap1 n=+12 done (11 s)
+  tap1 n=+13 done (11 s)
+  tap1 n=+14 done (12 s)
+  tap1 n=+15 done (12 s)
+  tap1 n=+16 done (12 s)
+  184 of 1089 pairs feasible at their Q optimum; 0 infeasible pairs beat the best feasible one and are re-solved with limits
+  enumeration time 12 s
+  best 10 feasible tap pairs:
+    n=( -7, +2)  Tap=(0.95625,1.01250)  Q=(  400.00, -387.00)  metric 0.0093274  Vmin 0.9808  Vmax 1.0116
+    n=( -7, +3)  Tap=(0.95625,1.01875)  Q=(  400.00, -276.73)  metric 0.0094798  Vmin 0.9819  Vmax 1.0128
+    n=( -8, +3)  Tap=(0.95000,1.01875)  Q=(  400.00, -400.00)  metric 0.0096216  Vmin 0.9813  Vmax 1.0181
+    n=( -7, +1)  Tap=(0.95625,1.00625)  Q=(  400.00, -400.00)  metric 0.0096875  Vmin 0.9807  Vmax 1.0130
+    n=( -7, +4)  Tap=(0.95625,1.02500)  Q=(  400.00, -164.96)  metric 0.0098360  Vmin 0.9825  Vmax 1.0141
+    n=( -8, +2)  Tap=(0.95000,1.01250)  Q=(  306.82, -400.00)  metric 0.0100313  Vmin 0.9811  Vmax 1.0179
+    n=( -8, +4)  Tap=(0.95000,1.02500)  Q=(  400.00, -353.33)  metric 0.0100632  Vmin 0.9815  Vmax 1.0186
+    n=( -6, +3)  Tap=(0.96250,1.01875)  Q=(  400.00,  -89.18)  metric 0.0103338  Vmin 0.9774  Vmax 1.0132
+    n=( -7, +5)  Tap=(0.95625,1.03125)  Q=(  400.00,  -51.62)  metric 0.0103702  Vmin 0.9831  Vmax 1.0159
+    n=( -6, +2)  Tap=(0.96250,1.01250)  Q=(  400.00, -203.06)  metric 0.0103808  Vmin 0.9761  Vmax 1.0124
+  local-optimum check (5-kvar brute-force grid, top 5 pairs):
+  n=(-7,+2): optimiser 0.0093274 at Q=(400.0,-387.0); best of 25921 grid points 0.0093276 at (400,-385)
+  n=(-7,+3): optimiser 0.0094798 at Q=(400.0,-276.7); best of 25921 grid points 0.0094799 at (400,-275)
+  n=(-8,+3): optimiser 0.0096216 at Q=(400.0,-400.0); best of 25921 grid points 0.0096216 at (400,-400)
+  n=(-7,+1): optimiser 0.0096875 at Q=(400.0,-400.0); best of 25921 grid points 0.0096875 at (400,-400)
+  n=(-7,+4): optimiser 0.0098360 at Q=(400.0,-165.0); best of 25921 grid points 0.0098360 at (400,-165)
+
+Method B: LinDistFlow QP
+  B0 continuous QP: Q=(400.00,-400.00) kvar, tau=(0.08628,-0.03117) -> Tap=(0.95947,1.01596) = steps (-6.49,+2.55); LinDistFlow metric 0.009032
+  B3 MIQP (LinDistFlow, all 1,089 pairs): 187 pairs feasible in the linear model; best n=(-6,+2), LinDistFlow metric 0.009284
+  LinDistFlow ranking, top 5: (-6,+2) 0.009284; (-7,+3) 0.009333; (-6,+3) 0.009409; (-7,+4) 0.009605; (-6,+4) 0.009706
+
+All candidates on the exact model (final numbers come from SolveDistFlow.m, see Part2_Validate.m)
+  B0 LinDistFlow QP, continuous taps Q=(  400.00, -400.00) kvar  Tap=(0.95947,1.01596)  exact metric 0.010582  V 0.9771 (bus 33) to 1.0080 (bus 6)  ok
+  B1 LinDistFlow QP, taps rounded    Q=(  400.00, -400.00) kvar  Tap=(0.96250,1.01875)  exact metric 0.012679  V 0.9738 (bus 33) to 1.0048 (bus 6)  ok
+  B2 QP, rounded taps, Q re-solved   Q=(  400.00, -279.11) kvar  Tap=(0.96250,1.01875)  exact metric 0.011241  V 0.9753 (bus 33) to 1.0062 (bus 6)  ok
+  B3 LinDistFlow MIQP (enumerated)   Q=(  400.00, -400.00) kvar  Tap=(0.96250,1.01250)  exact metric 0.011403  V 0.9738 (bus 33) to 1.0048 (bus 6)  ok
+  A  Exact enumeration (optimal)     Q=(  400.00, -387.00) kvar  Tap=(0.95625,1.01250)  exact metric 0.009327  V 0.9808 (bus 33) to 1.0116 (bus 6)  ok

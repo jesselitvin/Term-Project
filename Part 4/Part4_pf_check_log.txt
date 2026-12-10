@@ -1,0 +1,16 @@
+24 valid configurations of the 56 ways to open 3 of the 8 switchable lines
+normal configuration = config 23 (open: 25-29 8-21 12-22)
+configurations with regulator #2 fed from its load side (bus 11): 9 (open 8-21 6-26 7-8), 11 (open 8-21 3-23 7-8), 21 (open 25-29 8-21 7-8)
+
+720 operating points (24 configurations x hours 1, 6, 12, 17, 20, 24 x 5 Q settings incl. Q = 0):
+  tree DistFlow (vectorised) vs Newton-Raphson AC power flow: max |dV| = 8.65e-14 pu
+  tree DistFlow scalar vs vectorised version:                  max |dV| = 8.88e-16 pu
+  power drawn at bus 1, DistFlow vs Newton-Raphson:            max |dP| = 1.29e-09 kW, max |dQ| = 1.05e-09 kvar
+  bus 1 = 1.0 pu in both; losses (bus 1 power - total net load) >= 0 at every point
+  normal configuration vs Part 3 exact DistFlow (random taps and Q, 30 points): max |dV| = 0.00e+00 pu
+
+wrote work\configs.csv and work\pf_check_points.csv; next: matlab -batch Part4_CheckPF (in CA_MATLAB_code)
+
+SolveDistFlow.m (unmodified; network re-labelled by Part4_BuildGrid.m) vs the Python tree DistFlow
+  720 points, 24 configurations: max |dV| = 1.20e-13 pu
+  of which 90 points with regulator #2 entered in reverse: max |dV| = 7.31e-14 pu
