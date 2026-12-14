@@ -27,6 +27,7 @@ Part N/
 Report Details/
   project_equations.md       problem setup and equations for each part
   project_clarifications.md  method Q&A (solver choices, grid steps, checks)
+  Report_Outline.docx        technical report skeleton: sections, placeholders, figures, result tables
 ```
 
 The `work/` checkpoint folders of Parts 3 and 4 are not in the repo; the Stage 1 scripts recreate them.
