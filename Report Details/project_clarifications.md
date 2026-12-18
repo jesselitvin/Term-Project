@@ -368,10 +368,10 @@ Pairs outside the top 5 were not re-checked on a fine grid. That could only matt
 
 Slide wording: "exact enumeration of all 1,089 pairs; 5-kvar brute-force check on the top 5." (Part 3's check is wider: 25 pairs near the path every hour, plus all 1,089 pairs in the night hours.)
 
-### Part 3: hourly tap-pair maps figure (redrawn 12/09)
+### Part 3: hourly tap-pair maps figure (redrawn 12/18)
 
 `Part 3\Part3_Fig_Method_HourlyMaps.png` (`part3_method_figures.py`, `hourly_maps()`):
-- **Layout:** 3 rows of 8 hours (1–8, 9–16, 17–24), 6000 × 2600 px; each map is about 20% larger than in the old 4 × 6 layout.
-- **Axis labels:** "Reg. #1 step n₁" and "Reg. #2 step n₂" (italic n with subscript), because a plain "n1" was easy to misread as "h1", the hour label used in the panel titles.
-- **Panel titles:** hour, chosen pair, and how far that hour's **RMS** is above its own best (hour 1: +60%; hours 18, 21, 22, 23, 24: +5%, +3%, +11%, +5%, +24%). The table above gives the same hours in **squared error** (hour 1: +156%). Use one measure on a slide; RMS matches the figure.
+- **Layout:** 6 rows of 4 hours, drawn at 6.5 in wide with 10–11 pt text so it reads at report size.
+- **Axis labels:** "Regulator #1 tap step n₁" and "Regulator #2 tap step n₂" (italic n with subscript), because a plain "n1" was easy to misread as "h1", the hour label used in the panel titles.
+- **Panel labels:** hour and chosen pair in the title; in the lower-left corner, how far that hour's **RMS** is above its own best (hour 1: +60%; hours 18, 21, 22, 23, 24: +5%, +3%, +11%, +5%, +24%). The table above gives the same hours in **squared error** (hour 1: +156%). Use one measure on a slide; RMS matches the figure.
 
