@@ -101,7 +101,8 @@ def cube():
 
 # ---------------------------------------------------------------- 2. unrolled cube
 def hourly_maps():
-    fig, axes = plt.subplots(3, 8, figsize=(30, 13), sharex=True, sharey=True)   # 8 hours per row
+    """6 rows x 4 columns, drawn at its printed size (6.5 in wide) so font sizes are the sizes on the page."""
+    fig, axes = plt.subplots(6, 4, figsize=(6.5, 8.7), sharex=True, sharey=True)
     ext = (-16.5, 16.5, -16.5, 16.5)
     for t, ax in enumerate(axes.ravel()):
         img = np.ma.masked_invalid(np.where(feas[t], rms[t], np.nan)).T
@@ -110,37 +111,37 @@ def hourly_maps():
                        interpolation='nearest', aspect='auto')
         if t > 0:                                       # hour 1 has no predecessor (its pair = hour 24's)
             pa, pb = path[t - 1]
-            ax.add_patch(Rectangle((pa - 2.5, pb - 2.5), 5, 5, fill=False, ec=INK, lw=1.4, ls='--'))
-        ax.plot(*best[t], 'o', ms=9, mfc='none', mec=BEST_C, mew=2.2)
-        ax.plot(*path[t], 'X', ms=10, color=PATH_C, mec='white', mew=1)
+            ax.add_patch(Rectangle((pa - 2.5, pb - 2.5), 5, 5, fill=False, ec=INK, lw=1, ls='--'))
+        ax.plot(*best[t], 'o', ms=7, mfc='none', mec=BEST_C, mew=1.6)
+        ax.plot(*path[t], 'X', ms=7, color=PATH_C, mec='white', mew=0.7)
         ax.set_xlim(n1_lo - 1.5, n1_hi + 1.5)
         ax.set_ylim(n2_lo - 1.5, n2_hi + 1.5)
+        ax.set_xticks([-10, 0, 10]); ax.set_yticks([-10, 0, 10])
+        ax.tick_params(labelsize=10, length=3)
         gap = rms[t, path[t][0] + 16, path[t][1] + 16] / rms[t].min() - 1
-        note = 'best' if gap < 1e-9 else f'+{100 * gap:.0f}%'
-        if t == 0:
-            note += ', = h24'
-        ax.set_title(f'h{t + 1}: ({path[t][0]:+d},{path[t][1]:+d})  {note}', fontsize=14)
+        ax.text(0.04, 0.05, 'best' if gap < 1e-9 else f'+{100 * gap:.0f}%', transform=ax.transAxes,
+                fontsize=10, fontweight='normal' if gap < 1e-9 else 'bold')
+        ax.set_title(f'h{t + 1}: ({path[t][0]:+d}, {path[t][1]:+d})', fontsize=10.5, pad=3)
         for s in ('top', 'right'):
             ax.spines[s].set_visible(True)
-    for ax in axes[-1]:
-        ax.set_xlabel('Reg. #1 step $n_1$')
-    for ax in axes[:, 0]:
-        ax.set_ylabel('Reg. #2 step $n_2$')
-    h = [plt.Line2D([], [], ls='none', marker='X', ms=10, color=PATH_C, mec='white',
+    h = [plt.Line2D([], [], ls='none', marker='X', ms=8, color=PATH_C, mec='white',
                     label='Chosen pair (DP path)'),
-         plt.Line2D([], [], ls='none', marker='o', ms=9, mfc='none', mec=BEST_C, mew=2.2,
+         plt.Line2D([], [], ls='none', marker='o', ms=7, mfc='none', mec=BEST_C, mew=1.6,
                     label="Hour's own best pair"),
-         Rectangle((0, 0), 1, 1, fill=False, ec=INK, ls='--', label='Reachable from previous hour (±2 steps)'),
+         Rectangle((0, 0), 1, 1, fill=False, ec=INK, ls='--', label='Reachable (±2 steps)'),
          Rectangle((0, 0), 1, 1, fc=INFEAS, ec=INK2, lw=0.5, label='No Q keeps 0.95-1.05 pu')]
-    fig.legend(handles=h, loc='lower center', ncol=4, frameon=False, fontsize=14,
-               bbox_to_anchor=(0.47, 0.0))
-    fig.suptitle('Tap-pair maps for every hour (the cube, sliced) and the path through them.  '
-                 "Title: chosen (n1,n2), RMS above that hour's own best", fontsize=18)
-    fig.tight_layout(rect=(0, 0.05, 0.93, 0.96))
-    cax = fig.add_axes((0.94, 0.15, 0.01, 0.7))
-    cb = fig.colorbar(im, cax=cax, extend='max')
-    cb.set_label('Hourly RMS deviation (pu), best Q for each pair')
-    finish(fig, 'Part3_Fig_Method_HourlyMaps.png', tight=False)
+    fig.subplots_adjust(left=0.105, right=0.985, top=0.975, bottom=0.205, hspace=0.3, wspace=0.08)
+    fig.text(0.545, 0.157, 'Regulator #1 tap step $n_1$', ha='center', fontsize=11)
+    fig.text(0.012, 0.59, 'Regulator #2 tap step $n_2$', va='center', rotation=90, fontsize=11)
+    fig.legend(handles=h, loc='lower center', ncol=2, frameon=False, fontsize=10,
+               bbox_to_anchor=(0.545, 0.096), borderaxespad=0, labelspacing=0.3)
+    cax = fig.add_axes((0.2, 0.068, 0.69, 0.016))
+    cb = fig.colorbar(im, cax=cax, extend='max', orientation='horizontal')
+    cb.ax.tick_params(labelsize=10)
+    cb.set_label('Hourly RMS deviation (pu), best Q for each pair', fontsize=10.5)
+    fig.savefig(os.path.join(OUT, 'Part3_Fig_Method_HourlyMaps.png'), dpi=300)
+    plt.close(fig)
+    print('wrote Part3_Fig_Method_HourlyMaps.png')
 
 
 # ---------------------------------------------------------------- 3. projections
