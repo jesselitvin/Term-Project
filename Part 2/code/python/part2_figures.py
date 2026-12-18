@@ -109,7 +109,7 @@ def fig_heatmap(df, sol):
     ax.add_patch(plt.Rectangle((-16.5, -16.5), 33, 33, color='#efefef', zorder=0))
     cmap = LinearSegmentedColormap.from_list('blue', ['#0e3d7e', '#2370cd', '#6aabf1', '#cce3fd'])
     im = ax.imshow(Mt, origin='lower', extent=(-16.5, 16.5, -16.5, 16.5), cmap=cmap,
-                   vmin=0.009, vmax=0.025, zorder=1, interpolation='nearest')
+                   vmin=0.009, vmax=0.025, zorder=1, interpolation='nearest', aspect='auto')
     cb = fig.colorbar(im, ax=ax, shrink=0.85, extend='max')
     cb.set_label('RMS voltage deviation (pu), best Q for each pair')
     marks = [(BEST, 'o', C[1], 'Exact enumeration (A)'),
@@ -122,11 +122,11 @@ def fig_heatmap(df, sol):
     ax.plot(r.n1, r.n2, 'x', ms=12, color=C[5], mew=3, label='LinDistFlow QP, continuous (B0)', zorder=3)
     ax.set_xlabel('Regulator #1 tap step n1')
     ax.set_ylabel('Regulator #2 tap step n2')
-    ax.set_xlim(-14.5, 0.5); ax.set_ylim(-10.5, 16.5)
-    ax.set_xticks(range(-14, 1, 2)); ax.set_yticks(range(-10, 17, 2))
-    ax.set_title('Tap-pair search: gray = no Q keeps 0.95-1.05 pu')
+    ax.set_xlim(-14.5, 0.5); ax.set_ylim(-14.5, 16.5)
+    ax.set_xticks(range(-14, 1, 2)); ax.set_yticks(range(-14, 17, 2))
+    ax.set_title('Tap-pair search: gray = outside 0.95-1.05 pu at best Q')
     ax.legend(loc='lower left', frameon=True, framealpha=0.95, fontsize=12)
-    ax.text(0.3, 16.2, 'Every pair outside\nthis window is infeasible', fontsize=11, color=INK2, ha='right', va='top')
+    ax.text(0.3, 16.2, 'All pairs outside this\nwindow are also gray', fontsize=11, color=INK2, ha='right', va='top')
     finish(fig, 'Part2_Fig_TapPairMap.png')
 
 
