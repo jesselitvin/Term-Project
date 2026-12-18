@@ -24,12 +24,14 @@ Part N/
     inputs/                  course input CSVs (copy)
     CA_MATLAB_code/          SolveDistFlow.m (unmodified) + our validation scripts
     python/                  search / optimization / figure scripts (Parts 2-4)
-ECE6623_Term_Project_Source_Code.zip   source code submission (Parts 1-4 and this README)
+Term_Project_Source_Code.zip   source code submission (Parts 1-4 and a README)
+Term_Project_Presentation.pdf  presentation slides
 Report Details/
   project_equations.md       problem setup and equations for each part
   project_clarifications.md  method Q&A (solver choices, grid steps, checks)
   Report_Outline.docx        technical report skeleton: sections, placeholders, figures, result tables
-  Report_Draft.docx          technical report with all sections written (draft for group review)
+  Term_Project_Report.pdf    final technical report
+  Report_Draft.docx          earlier Word draft of the report
 ```
 
 The `work/` checkpoint folders of Parts 3 and 4 are not in the repo; the Stage 1 scripts recreate them.
