@@ -24,6 +24,7 @@ Part N/
     inputs/                  course input CSVs (copy)
     CA_MATLAB_code/          SolveDistFlow.m (unmodified) + our validation scripts
     python/                  search / optimization / figure scripts (Parts 2-4)
+ECE6623_Term_Project_Source_Code.zip   source code submission (Parts 1-4 and this README)
 Report Details/
   project_equations.md       problem setup and equations for each part
   project_clarifications.md  method Q&A (solver choices, grid steps, checks)
