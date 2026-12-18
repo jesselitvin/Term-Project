@@ -51,7 +51,9 @@ def voltage_graphs(V, prefix, title_note=''):
         for v in (VMIN, VMAX):
             ax.axhline(v, color='#ec4647', lw=1.5, ls='--', zorder=1)
         ax.axhline(1.0, color=INK2, lw=1.0, zorder=1)
-        ax.set_ylim(0.94, 1.06)
+        # 0.94-1.06 by default; widen in 0.02 steps if a curve goes outside it
+        Vg = V[:, a - 1:b]
+        ax.set_ylim(min(0.94, np.floor(Vg.min() / 0.02) * 0.02), max(1.06, np.ceil(Vg.max() / 0.02) * 0.02))
         ax.set_ylabel('Voltage (pu)')
         ax.set_title(f'Graph {g}: voltages of buses {a}-{b}{title_note}')
         hour_axis(ax)
